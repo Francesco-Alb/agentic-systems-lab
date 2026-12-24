@@ -70,15 +70,12 @@ Synchronise the project environment:
 uv sync --frozen
 ```
 
-Run the test suite:
+Run the test suite and check code quality:
 
 ```bash
+# Run pytest (-v for verbose output)
 uv run pytest -v
-```
 
-Check code quality:
-
-```bash
 # Check for linting issues
 uv run ruff check .
 
@@ -91,9 +88,6 @@ Apply automatic fixes:
 ```bash
 # Apply available linting fixes
 uv run ruff check --fix .
-
-# Format one file
-uv run ruff format FILE.py
 
 # Format all Python files
 uv run ruff format .
