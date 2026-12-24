@@ -13,3 +13,9 @@ def calculator(a: float, b: float, operation: str) -> float:
         return a / b
     else:
         raise ValueError(f"Unsupported operation: {operation}")
+
+
+def count_words(text: str) -> int:
+    """Count the number of words in a text passage."""
+
+    return len(text.split())

@@ -1,7 +1,7 @@
 from .registry import TOOL_REGISTRY
 
 
-def execute_tool(name: str, arguments: dict) -> float:
+def execute_tool(name: str, arguments: dict) -> object:
     """Look up and execute a registered tool."""
 
     if name not in TOOL_REGISTRY:

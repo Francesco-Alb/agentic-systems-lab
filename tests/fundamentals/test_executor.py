@@ -3,13 +3,22 @@ import pytest
 from agentic_systems_lab.fundamentals.executor import execute_tool
 
 
-def test_execute_registered_tool():
-    result = execute_tool(
-        "calculator",
-        {"a": 10, "b": 5, "operation": "add"},
+def test_execute_registered_tools():
+    assert (
+        execute_tool(
+            "calculator",
+            {"a": 10, "b": 5, "operation": "add"},
+        )
+        == 15
     )
 
-    assert result == 15
+    assert (
+        execute_tool(
+            "count_words",
+            {"text": "Agentic systems are interesting"},
+        )
+        == 4
+    )
 
 
 def test_execute_tool_with_different_arguments():
