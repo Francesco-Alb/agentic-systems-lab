@@ -1,4 +1,4 @@
-def calculator(a: float, b: float, operation: str = "add") -> float:
+def calculator(a: float, b: float, operation: str) -> float:
     """Perform a basic arithmetic operation on two numbers."""
 
     if operation == "add":
