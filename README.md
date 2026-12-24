@@ -73,14 +73,30 @@ uv sync --frozen
 Run the test suite:
 
 ```bash
-uv run pytest
+uv run pytest -v
 ```
 
 Check code quality:
 
 ```bash
+# Check for linting issues
 uv run ruff check .
+
+# Check formatting without modifying files
 uv run ruff format --check .
+```
+
+Apply automatic fixes:
+
+```bash
+# Apply available linting fixes
+uv run ruff check --fix .
+
+# Format one file
+uv run ruff format FILE.py
+
+# Format all Python files
+uv run ruff format .
 ```
 
 ## Development principles
@@ -94,3 +110,25 @@ The repository prioritises:
 - Reproducible environments.
 - Explicit configuration and secure handling of credentials.
 - Documentation that explains both what was built and why.
+
+## Windows, Docker and file permissions
+
+When developing inside a Linux Dev Container on Windows, file permissions reported by Linux may differ from the permissions tracked by Git.
+
+For example:
+
+```bash
+ls -l file.py
+```
+
+may show executable permissions (`-rwxrwxrwx`), even though Git tracks the file as non-executable (`100644`).
+
+Check the permissions Git actually tracks with:
+
+```bash
+git ls-files --stage
+```
+
+This distinction matters because Ruff's `EXE002` rule may report false positives when Windows files are mounted into a Linux container. We ignore this rule in the Ruff configuration rather than modifying file permissions or adding unnecessary shebangs.
+
+**Python package structure:** use `__init__.py` to mark regular packages and subpackages. These files can be empty. Test directories do not necessarily need them; pytest can discover tests without treating those directories as Python packages.
