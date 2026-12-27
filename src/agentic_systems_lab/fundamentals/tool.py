@@ -29,16 +29,11 @@ def generate_parameters_schema(function: Callable[..., Any]) -> dict[str, Any]:
 
         fields[name] = (type_hints[name], default)
 
-    arguments_model = create_model(
+    return create_model(
         f"{function.__name__.title()}Arguments",
         __config__=ConfigDict(extra="forbid"),
         **fields,
     )
-
-    schema = arguments_model.model_json_schema()
-    schema.pop("title", None)
-
-    return schema
 
 
 class Tool(BaseModel):
@@ -48,6 +43,7 @@ class Tool(BaseModel):
     description: str
     function: Callable[..., Any]
     parameters: dict[str, Any]
+    arguments_model: type[BaseModel]
 
     @classmethod
     def from_function(
@@ -58,11 +54,14 @@ class Tool(BaseModel):
     ) -> "Tool":
         """Create a Tool automatically from a Python function."""
 
+        arguments_model = generate_parameters_schema(function)
+
         return cls(
             name=name or function.__name__,
             description=description or inspect.getdoc(function) or "",
             function=function,
-            parameters=generate_parameters_schema(function),
+            arguments_model=arguments_model,
+            parameters=arguments_model.model_json_schema(),
         )
 
     def to_openai_schema(self) -> dict[str, Any]:

@@ -1,6 +1,7 @@
 import pytest
 
 from agentic_systems_lab.fundamentals.registry import TOOL_REGISTRY
+from agentic_systems_lab.fundamentals.tools import calculator
 
 
 def test_tool_is_registered():
@@ -22,11 +23,9 @@ def test_duplicate_registration():
     from agentic_systems_lab.fundamentals.registry import register_tool
     from agentic_systems_lab.fundamentals.tool import Tool
 
-    duplicate = Tool(
-        name="calculator",
+    duplicate = Tool.from_function(
+        calculator,
         description="Duplicate calculator.",
-        function=lambda: None,
-        parameters={"type": "object"},
     )
 
     with pytest.raises(ValueError, match="already registered"):

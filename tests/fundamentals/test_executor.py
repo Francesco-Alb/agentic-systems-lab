@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 
 from agentic_systems_lab.fundamentals.executor import execute_tool
 
@@ -35,14 +36,33 @@ def test_execute_unknown_tool():
         execute_tool("unknown_tool", {})
 
 
-def test_execute_tool_with_missing_arguments():
-    with pytest.raises(TypeError):
-        execute_tool("calculator", {"a": 10})
+def test_execute_tool_rejects_invalid_argument_type():
+    with pytest.raises(ValidationError):
+        execute_tool(
+            "calculator",
+            {"a": "hello", "b": 5, "operation": "add"},
+        )
 
 
-def test_execute_tool_with_unexpected_arguments():
-    with pytest.raises(TypeError):
+def test_execute_tool_rejects_invalid_literal():
+    with pytest.raises(ValidationError):
+        execute_tool(
+            "calculator",
+            {"a": 10, "b": 5, "operation": "power"},
+        )
+
+
+def test_execute_tool_rejects_extra_arguments():
+    with pytest.raises(ValidationError):
         execute_tool(
             "calculator",
             {"a": 10, "b": 5, "operation": "add", "extra": 1},
+        )
+
+
+def test_execute_tool_rejects_missing_arguments():
+    with pytest.raises(ValidationError):
+        execute_tool(
+            "calculator",
+            {"a": 10, "b": 5},
         )

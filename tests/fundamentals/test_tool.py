@@ -8,15 +8,15 @@ from agentic_systems_lab.fundamentals.tools import calculator, count_words
 
 
 def test_tool_creation():
-    tool = Tool(
-        name="calculator",
+    tool = Tool.from_function(
+        calculator,
         description="Perform arithmetic.",
-        function=calculator,
-        parameters={"type": "object"},
     )
 
     assert tool.name == "calculator"
+    assert tool.description == "Perform arithmetic."
     assert tool.function is calculator
+    assert tool.arguments_model is not None
 
 
 def test_tool_requires_name():
@@ -29,22 +29,13 @@ def test_tool_requires_name():
 
 
 def test_tool_generates_openai_schema():
-    tool = Tool(
-        name="calculator",
-        description="Perform arithmetic.",
-        function=calculator,
-        parameters={
-            "type": "object",
-            "properties": {"a": {"type": "number"}},
-            "required": ["a"],
-        },
-    )
+    tool = Tool.from_function(calculator)
 
     schema = tool.to_openai_schema()
 
     assert schema["type"] == "function"
     assert schema["function"]["name"] == "calculator"
-    assert schema["function"]["parameters"]["required"] == ["a"]
+    assert schema["function"]["parameters"] == tool.arguments_model.model_json_schema()
 
 
 # Test pydantic schema generation
