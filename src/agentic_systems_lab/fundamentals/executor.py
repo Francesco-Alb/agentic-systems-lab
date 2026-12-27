@@ -9,4 +9,4 @@ def execute_tool(name: str, arguments: dict) -> object:
 
     tool = TOOL_REGISTRY[name]
 
-    return tool(**arguments)
+    return tool.function(**arguments)
