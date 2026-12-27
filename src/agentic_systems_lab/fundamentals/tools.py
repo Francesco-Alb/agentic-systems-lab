@@ -1,4 +1,11 @@
-def calculator(a: float, b: float, operation: str) -> float:
+from typing import Literal
+
+
+def calculator(
+    a: float,
+    b: float,
+    operation: Literal["add", "subtract", "multiply", "divide"],
+) -> float:
     """Perform a basic arithmetic operation on two numbers."""
 
     if operation == "add":

@@ -1,7 +1,44 @@
+import inspect
 from collections.abc import Callable
-from typing import Any
+from typing import Any, get_type_hints
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, create_model
+
+
+def generate_parameters_schema(function: Callable[..., Any]) -> dict[str, Any]:
+    """Generate a JSON Schema for a function's parameters."""
+
+    signature = inspect.signature(function)
+    type_hints = get_type_hints(function)
+
+    fields = {}
+
+    for name, parameter in signature.parameters.items():
+        if parameter.kind not in (
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+            inspect.Parameter.KEYWORD_ONLY,
+        ):
+            raise TypeError(f"Unsupported parameter type: {name}")
+
+        if name not in type_hints:
+            raise TypeError(f"Missing type annotation: {name}")
+
+        default = (
+            ... if parameter.default is inspect.Parameter.empty else parameter.default
+        )
+
+        fields[name] = (type_hints[name], default)
+
+    arguments_model = create_model(
+        f"{function.__name__.title()}Arguments",
+        __config__=ConfigDict(extra="forbid"),
+        **fields,
+    )
+
+    schema = arguments_model.model_json_schema()
+    schema.pop("title", None)
+
+    return schema
 
 
 class Tool(BaseModel):
@@ -11,6 +48,22 @@ class Tool(BaseModel):
     description: str
     function: Callable[..., Any]
     parameters: dict[str, Any]
+
+    @classmethod
+    def from_function(
+        cls,
+        function: Callable[..., Any],
+        name: str | None = None,
+        description: str | None = None,
+    ) -> "Tool":
+        """Create a Tool automatically from a Python function."""
+
+        return cls(
+            name=name or function.__name__,
+            description=description or inspect.getdoc(function) or "",
+            function=function,
+            parameters=generate_parameters_schema(function),
+        )
 
     def to_openai_schema(self) -> dict[str, Any]:
         """Return the tool definition in OpenAI-compatible format."""
