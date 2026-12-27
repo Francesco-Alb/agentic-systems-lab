@@ -75,3 +75,12 @@ class Tool(BaseModel):
                 "parameters": self.parameters,
             },
         }
+
+
+class ToolExecutionResult(BaseModel):
+    """Represent the outcome of a tool execution."""
+
+    tool_name: str
+    success: bool
+    output: Any = None
+    error: str | None = None
