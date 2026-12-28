@@ -9,10 +9,6 @@ WORKDIR /workspace
 # Install Git because VS Code uses it for source control integration.
 # Slim Python images do not necessarily include Git.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         git \
         iproute2 \
