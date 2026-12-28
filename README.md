@@ -18,7 +18,7 @@ The goal is to understand how agentic systems work by building small, progressiv
 
 | Project | Topic | Main focus |
 |---|---|---|
-| 01 | Agent fundamentals | Agent loops, tool calling, execution, and stopping conditions |
+| [01 — Agent fundamentals](projects/01-agent-fundamentals/README.md) | Agent fundamentals | Agent loops, tool calling, execution, and stopping conditions |
 | 02 | First agent framework | Building agents with `smolagents` |
 | 03 | Agent orchestration | Workflows, state, nodes, edges, and conditional routing with LangGraph |
 | 04 | State and human-in-the-loop | Persistence, checkpoints, interruptions, and approvals |
@@ -31,10 +31,13 @@ Later extensions may explore local models with Ollama, MCP, RAG, and user-facing
 ```text
 agentic-systems-lab/
 ├── .devcontainer/             # VS Code development container
-├── projects/                  # Project documentation and experiments
+├── projects/
+│   └── 01-agent-fundamentals/ # Agent fundamentals project documentation
 ├── src/
-│   └── agentic_systems_lab/   # Installable Python package
-├── tests/                     # Automated tests
+│   └── agentic_systems_lab/
+│       └── fundamentals/      # Agent, tools, registry, executor, and model interfaces
+├── tests/
+│   └── fundamentals/          # Agent fundamentals tests
 ├── .gitignore
 ├── .dockerignore
 ├── .env
@@ -48,15 +51,19 @@ agentic-systems-lab/
 └── uv.lock
 ```
 
-## Technology stack
+## Technology stack and development practices
 
-- **Python** – main programming language
-- **uv** – dependency and environment management
-- **pytest** – automated testing
-- **Ruff** – linting and formatting
-- **Git and GitHub** – version control
-- **Docker and VS Code Dev Containers** – reproducible development environment
-- **smolagents and LangGraph** – agent frameworks explored in later projects
+| Area                    | Tools                  | Purpose                                         |
+| ----------------------- | ---------------------- | ----------------------------------------------- |
+| Language                | Python                 | Main implementation language                    |
+| Dependency management   | uv                     | Project dependencies, environments and lockfile |
+| Version control         | Git, GitHub            | Versioning and project history                  |
+| Development environment | Docker, Dev Containers | Reproducible development environment            |
+| Testing                 | pytest                 | Unit and integration testing                    |
+| Code quality            | Ruff                   | Linting and formatting                          |
+| Data validation         | Pydantic               | Structured data and schema validation           |
+| AI development          | VS Code Agent Mode     | AI-assisted development workflows               |
+| Agent frameworks        | smolagents, LangGraph  | Agent building and workflow orchestration       |
 
 Additional libraries and services will be introduced when needed.
 
