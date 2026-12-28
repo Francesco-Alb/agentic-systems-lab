@@ -50,6 +50,19 @@ def test_agent_executes_tool_and_returns_final_answer():
     assert result == "The result is 15."
     assert model.call_count == 2
 
+    second_call_messages = model.calls[1]["messages"]
+
+    assert second_call_messages[0] == {
+        "role": "user",
+        "content": "What is 10 + 5?",
+    }
+    assert second_call_messages[1]["tool_call"]["name"] == "calculator"
+    assert second_call_messages[2] == {
+        "role": "tool",
+        "tool_name": "calculator",
+        "content": "15.0",
+    }
+
 
 def test_agent_stops_after_max_iterations():
     model = FakeModelClient(
@@ -83,3 +96,43 @@ def test_agent_stops_after_max_iterations():
 
     with pytest.raises(RuntimeError, match="maximum"):
         agent.run("Calculate 10 + 5.")
+
+
+def test_agent_completes_multiple_tool_calls():
+    model = FakeModelClient(
+        responses=[
+            {
+                "content": None,
+                "tool_call": {
+                    "name": "calculator",
+                    "arguments": {
+                        "a": 10,
+                        "b": 5,
+                        "operation": "multiply",
+                    },
+                },
+            },
+            {
+                "content": None,
+                "tool_call": {
+                    "name": "calculator",
+                    "arguments": {
+                        "a": 50,
+                        "b": 2,
+                        "operation": "divide",
+                    },
+                },
+            },
+            {
+                "content": "The final result is 25.",
+                "tool_call": None,
+            },
+        ]
+    )
+
+    agent = Agent(model=model)
+
+    result = agent.run("Multiply 10 by 5, then divide by 2.")
+
+    assert result == "The final result is 25."
+    assert model.call_count == 3

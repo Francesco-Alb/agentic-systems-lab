@@ -9,6 +9,7 @@ class FakeModelClient(BaseModelClient):
     def __init__(self, responses: list[dict[str, Any]]) -> None:
         self.responses = responses
         self.call_count = 0
+        self.calls: list[dict[str, Any]] = []
 
     def generate(
         self,
@@ -18,5 +19,11 @@ class FakeModelClient(BaseModelClient):
         """Generate a response, optionally requesting a tool call."""
         response = self.responses[self.call_count]
         self.call_count += 1
+        self.calls.append(
+            {
+                "messages": messages.copy(),
+                "tools": tools.copy(),
+            }
+        )
 
         return response
