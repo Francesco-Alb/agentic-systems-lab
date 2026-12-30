@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from smolagents import OpenAIModel, ToolCallingAgent, tool
+from smolagents import OpenAIModel, Tool, ToolCallingAgent, tool
 
 
 @tool
@@ -15,7 +15,7 @@ def calculate_square(number: float) -> float:
 
 
 # TODO: introduce a provider argument (e.g., groq, google, ollama)
-def create_model(model_id: str = "openai/gpt-oss-20b") -> OpenAIModel:
+def create_model(model_id: str = "qwen/qwen3.8-27b") -> OpenAIModel:
     """Create the language model."""
 
     load_dotenv()
@@ -32,19 +32,22 @@ def create_model(model_id: str = "openai/gpt-oss-20b") -> OpenAIModel:
     )
 
 
-def create_agent() -> ToolCallingAgent:
+def create_agent(
+    tools: list[Tool],
+    model_id: str = "qwen/qwen3.8-27b",
+) -> ToolCallingAgent:
     """Create the tool-calling agent."""
 
-    model = create_model()
+    model = create_model(model_id=model_id)
 
     return ToolCallingAgent(
-        tools=[calculate_square],
+        tools=tools,
         model=model,
     )
 
 
 if __name__ == "__main__":
-    agent = create_agent()
+    agent = create_agent(tools=[calculate_square])
 
     result = agent.run("What is the square of 17? Use the calculation tool.")
 

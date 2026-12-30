@@ -10,7 +10,7 @@ The exercise introduces the core abstractions of `smolagents`: models, tools, ag
 
 The agent uses:
 
-- **Model:** `openai/gpt-oss-20b`, accessed through Groq's OpenAI-compatible API.
+- **Model:** `qwen/qwen3.8-27b`, accessed through Groq's OpenAI-compatible API.
 - **Agent:** `ToolCallingAgent`, which manages tool calls and execution.
 - **Tool:** `calculate_square`, a simple Python function decorated with `@tool`.
 
@@ -37,7 +37,7 @@ The model determines whether a tool is needed and generates the tool call. The f
 From the repository root:
 
 ```bash
-uv run python -m agentic_systems_lab.smolagents.first_agent
+python -m agentic_systems_lab.smolagents.first_agent
 ```
 
 The application requires a Groq API key in the root `.env` file:
@@ -51,9 +51,9 @@ GROQ_API_KEY=your_api_key
 The tool is tested independently of the model provider:
 
 ```bash
-uv run pytest tests/smolagents/ -v
-uv run ruff check .
-uv run ruff format --check .
+pytest tests/smolagents/ -v
+ruff check .
+ruff format --check .
 ```
 
 The model interaction is an integration test and is executed manually to avoid external API calls in the regular test suite.
