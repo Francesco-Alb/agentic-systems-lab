@@ -21,7 +21,7 @@ dev = [
 ]
 
 agents = [
-    "smolagents[openai,toolkit]",
+    "smolagents[docker,openai,toolkit]",
 ]
 
 langgraph = [
