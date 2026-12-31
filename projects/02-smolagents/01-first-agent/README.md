@@ -46,18 +46,6 @@ The application requires a Groq API key in the root `.env` file:
 GROQ_API_KEY=your_api_key
 ```
 
-## Testing
-
-The tool is tested independently of the model provider:
-
-```bash
-pytest tests/smolagents/ -v
-ruff check .
-ruff format --check .
-```
-
-The model interaction is an integration test and is executed manually to avoid external API calls in the regular test suite.
-
 ## Key takeaways
 
 Compared with the manually implemented agent in Project 01, `smolagents` provides several abstractions out of the box:
@@ -70,3 +58,26 @@ Compared with the manually implemented agent in Project 01, `smolagents` provide
 These mechanisms still exist internally. The framework simply removes the need to implement them ourselves.
 
 The developer remains responsible for defining useful tools, selecting and configuring models, setting agent behaviour, and handling reliability and security.
+
+## Project files
+
+| File | Description |
+|---|---|
+| [`first_agent.py`](../../../src/agentic_systems_lab/smolagents/first_agent.py) | Defines the `calculate_square` tool, model configuration (`create_model()`), and agent construction (`create_agent()`). |
+| [`test_first_agent.py`](../../../tests/smolagents/test_first_agent.py) | Unit tests for the calculator tool. |
+
+**Configuration:**
+- `.env` — Stores the Groq API key (`GROQ_API_KEY`). This file is excluded from version control.
+- `.env.sample` — Provides a template for the required environment variables.
+
+## Testing
+
+The tool is tested independently of the model provider:
+
+```bash
+pytest tests/smolagents/ -v
+ruff check .
+ruff format --check .
+```
+
+The model interaction is an integration test and is executed manually to avoid external API calls in the regular test suite.

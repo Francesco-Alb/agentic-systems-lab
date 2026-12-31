@@ -41,6 +41,18 @@ However, developers remain responsible for the underlying implementation, input/
 
 The exercise also demonstrated that tool-calling reliability varies across language models. A model may execute individual tool calls successfully but fail when generating subsequent responses or structured tool arguments.
 
+## Project files
+
+| File | Description |
+|---|---|
+| [`custom_tools.py`](../../../src/agentic_systems_lab/smolagents/custom_tools.py) | Defines the text-analysis tools: `count_words`, `get_text_statistics`, and `extract_keywords`. |
+| [`text_analysis_agent.py`](../../../src/agentic_systems_lab/smolagents/text_analysis_agent.py) | Creates an agent equipped with the custom text-analysis tools. |
+| [`test_custom_tools.py`](../../../tests/smolagents/test_custom_tools.py) | Unit tests for the individual text-analysis tools. |
+
+**Configuration:**
+- `.env` — Stores the Groq API key (`GROQ_API_KEY`). This file is excluded from version control.
+- `.env.sample` — Provides a template for the required environment variables.
+
 ## Testing
 
 Unit tests cover the underlying Python functions independently of external model providers:
