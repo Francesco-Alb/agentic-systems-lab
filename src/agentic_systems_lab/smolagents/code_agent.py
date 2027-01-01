@@ -1,22 +1,50 @@
-from smolagents import CodeAgent
+from typing import Any, Literal
+
+from smolagents import CodeAgent, Tool
 
 from agentic_systems_lab.smolagents.first_agent import create_model
 
 
-def create_code_agent(model_id: str = "qwen/qwen3.8-27b") -> CodeAgent:
-    """Create a code agent using the configured language model."""
-    return CodeAgent(tools=[], model=create_model(model_id=model_id))
+def create_code_agent(
+    tools: list[Tool] | None = None,
+    model_id: str = "qwen/qwen3.8-27b",
+    executor_type: Literal["local", "docker"] = "local",
+    executor_kwargs: dict[str, Any] | None = None,
+    additional_authorized_imports: list[str] | None = None,
+) -> CodeAgent:
+    """Create a code agent with the selected execution environment."""
+
+    return CodeAgent(
+        tools=tools or [],
+        model=create_model(model_id=model_id),
+        executor_type=executor_type,
+        executor_kwargs=executor_kwargs,
+        additional_authorized_imports=additional_authorized_imports,
+    )
 
 
 if __name__ == "__main__":
-    agent = create_code_agent()
+    executor_type = "docker"
+    docker_kwargs = {
+        "build_new_image": False
+    }  # set to True if image was already created
 
-    result = agent.run(
-        "Calculate the sum of all integers from 1 to 1000. "
-        "Then calculate their average. Explain the results."
+    agent = create_code_agent(
+        executor_type=executor_type,
+        executor_kwargs=docker_kwargs if executor_type == "docker" else {},
+        additional_imports=["numpy"],  # not really necessary for this exercise
     )
 
-    print(result)
+    try:
+        result = agent.run(
+            "Calculate the sum of all integers from 1 to 1000. "
+            "Then calculate their average. Explain the results."
+        )
+        print(result)
+    finally:
+        if executor_type == "docker":
+            agent.python_executor.cleanup()
+
 
 # """ AGENT ANSWER:
 # Final answer:
