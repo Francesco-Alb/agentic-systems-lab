@@ -33,7 +33,7 @@ def create_model(model_id: str = "qwen/qwen3.8-27b") -> OpenAIModel:
 
 
 def create_agent(
-    tools: list[Tool],
+    tools: list[Tool] | None = None,
     model_id: str = "qwen/qwen3.8-27b",
 ) -> ToolCallingAgent:
     """Create the tool-calling agent."""
@@ -41,7 +41,7 @@ def create_agent(
     model = create_model(model_id=model_id)
 
     return ToolCallingAgent(
-        tools=tools,
+        tools=tools or [],
         model=model,
     )
 
